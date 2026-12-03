@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ROLLWERK · Speisekarte</title>
 <link rel="icon" href="../images/RW_Logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--paper:#fff;--ink:#161616;--muted:#777;--brand:#c35a38;--line:#e9e9e9;--title:'Barlow Condensed',Impact,sans-serif;--body:'Plus Jakarta Sans',Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f1ee;color:var(--ink);font-family:var(--body);font-size:14px}button{font:inherit;cursor:pointer}img,video{display:block}#app{min-height:100dvh;background:var(--paper);padding-top:12px}
@@ -34,7 +34,7 @@
 </head>
 <body>
 <div id="app">
-<header class="hero" id="top"><video autoplay muted loop playsinline poster="../images/menu_rind_tantuni.jpg"><source src="../videos/acilis_video.mp4" type="video/mp4"></video><div class="hero-copy"><img class="hero-logo" src="../images/RW_Logo.png" alt="ROLLWERK"><h1>ROLLWERK</h1><p>FRISCH · BUNT · ECHT</p><small>Unsere Speisekarte · Frauenplan 9, Weimar</small></div></header>
+<header class="hero" id="top"><video autoplay muted loop playsinline poster="../images/acilis_poster.jpg"><source src="../videos/acilis_video_web.mp4" type="video/mp4"></video><div class="hero-copy"><img class="hero-logo" src="../images/RW_Logo.png" alt="ROLLWERK"><h1>ROLLWERK</h1><p>FRISCH · BUNT · ECHT</p><small>Unsere Speisekarte · Frauenplan 9, Weimar</small></div></header>
 <div class="category-wrap"><button class="category-next" id="categories-next" type="button" aria-label="Weitere Kategorien anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><div class="category-scroller" id="category-scroller"><nav class="category-nav" aria-label="Speisekartenkategorien" id="categories"></nav></div></div>
 <main class="menu-content" id="menu"><p>Speisekarte wird geladen …</p></main>
 <footer class="bottom-bar"><button class="home-btn" id="go-top" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3-10 9h3v9h6v-6h2v6h6v-9h3z"/></svg>Startseite</button></footer>
@@ -47,9 +47,9 @@ const data=window.ROLLWERK_MENU,menu=document.getElementById('menu'),categories=
 if(!data){menu.textContent='Speisekarte konnte nicht geladen werden.';return;}
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node};
 const categoryDefs=[
-  {label:'ROLLI',id:'rolli',img:'images/menu_rind_tantuni.jpg',pos:'50% 58%'},
-  {label:'FALLI',id:'falafel',img:'images/menu_falafelteller_6.1.png',pos:'50% 51%'},
-  {label:'SALATE',id:'salate',img:'images/menu_gemischter_salat.jpg',pos:'50% 56%'},
+  {label:'ROLLI',id:'rolli',img:'images/menu_rind_tantuni_web.jpg',pos:'50% 58%'},
+  {label:'FALLI',id:'falafel',img:'images/menu_falafelteller_6.1_web.jpg',pos:'50% 51%'},
+  {label:'SALATE',id:'salate',img:'images/menu_gemischter_salat_web.jpg',pos:'50% 56%'},
   {label:'DESSERTS',id:'desserts',img:'images/menu_magnolia_erdbeer.jpg',pos:'50% 52%'},
   {label:'GETRÄNKE',id:'getraenke',img:'images/menu_getraenke.jpg',pos:'50% 50%',fallback:'images/menu_pommes.jpg'},
   {label:'BEILAGEN & DIPS',id:'extras',img:'images/menu_dip_avocado.jpg',pos:'50% 50%'}
