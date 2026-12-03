@@ -27,6 +27,11 @@
         .font-body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .font-script { font-family: 'Caveat', cursive; }
         .modal-active { overflow: hidden; }
+        /* Geniş ekranlar (1920 px üstü, ör. %100 ölçekli 2K monitör): site 1920'deki oranlarını koruyarak orantılı büyür.
+           1920 ve altı değişmez. Üst sınır yaklaşık 2560 px genişliğe denk gelir (ultra geniş ekranlarda aşırı büyümez). */
+        @media (min-width: 1921px) {
+            html { font-size: clamp(100%, 0.8333vw, 133.4%); }
+        }
 
         .language-option.active {
             background: #C35A38;
@@ -110,7 +115,7 @@
             #dish-modal .rw-dish-modal-panel {
                 width: min(92vw, 72rem);
                 max-width: 72rem;
-                min-height: min(68vh, 650px);
+                min-height: min(68vh, 40.625rem);
                 max-height: calc(100vh - 3rem);
             }
             #dish-modal-title { font-size: clamp(1.8rem, 2.3vw, 2.5rem); }
@@ -167,7 +172,7 @@
 <!-- Sağ Buton Grubu -->
 <div class="flex items-center gap-2 sm:gap-3 md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2">
 <div class="relative">
-<button aria-controls="language-menu" aria-expanded="false" class="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg border border-white/10 bg-[#1C1C1C] hover:border-[#C35A38] text-[10px] sm:text-[11px] font-semibold tracking-wider text-neutral-200 transition-colors" id="language-toggle" type="button">
+<button aria-controls="language-menu" aria-expanded="false" class="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg border border-white/10 bg-[#1C1C1C] hover:border-[#C35A38] text-[0.625rem] sm:text-[0.6875rem] font-semibold tracking-wider text-neutral-200 transition-colors" id="language-toggle" type="button">
 <svg aria-hidden="true" class="w-3.5 h-3.5 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.2-2.4 3.3-5.4 3.3-9S14.2 5.4 12 3m0 18c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3M3.6 9h16.8M3.6 15h16.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
 </svg>
@@ -176,7 +181,7 @@
 <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
 </button>
-<div class="hidden absolute right-0 top-full mt-2 min-w-[140px] sm:min-w-[150px] overflow-hidden rounded-lg border border-white/10 bg-[#1C1C1C] shadow-2xl z-50" id="language-menu">
+<div class="hidden absolute right-0 top-full mt-2 min-w-[8.75rem] sm:min-w-[9.375rem] overflow-hidden rounded-lg border border-white/10 bg-[#1C1C1C] shadow-2xl z-50" id="language-menu">
 <button class="language-option w-full px-4 py-2.5 text-left text-xs hover:bg-[#2A2A2A] transition-colors" data-language="de" type="button">Deutsch</button>
 <button class="language-option w-full px-4 py-2.5 text-left text-xs hover:bg-[#2A2A2A] transition-colors" data-language="en" type="button">English</button>
 <button class="language-option w-full px-4 py-2.5 text-left text-xs hover:bg-[#2A2A2A] transition-colors" data-language="tr" type="button">Türkçe</button>
@@ -253,13 +258,13 @@
 <span class="hidden md:inline text-neutral-600">|</span>
 <span>Montag bis Sonntag: 11:00 bis 20:00 Uhr</span>
 <span class="hidden md:inline text-neutral-600">|</span>
-<span class="text-[#E5A682] text-[11px] font-semibold uppercase tracking-wider">
+<span class="text-[#E5A682] text-[0.6875rem] font-semibold uppercase tracking-wider">
                 Nur Abholung · Kein Lieferservice
             </span>
 </div>
 </div>
 <!-- 4. UNSER LADEN Bölümü -->
-<section class="relative w-full min-h-[480px] flex items-center justify-center py-16 px-6 bg-neutral-900 overflow-hidden" id="our-place">
+<section class="relative w-full min-h-[30rem] flex items-center justify-center py-16 px-6 bg-neutral-900 overflow-hidden" id="our-place">
 <img loading="lazy" decoding="async" alt="Rollwerk Restaurant" class="absolute inset-0 w-full h-full object-cover z-0 opacity-40" src="images/dukkan_web.jpg"/>
 <div class="absolute inset-0 bg-black/65 z-0"></div>
 <div class="relative z-10 max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-white">
@@ -307,15 +312,15 @@
 <div>
 <div class="flex justify-between items-start gap-2">
 <h4 class="font-brand font-bold text-base sm:text-lg text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">ROLLI – RIND</h4>
-<span class="text-[#D8926B] font-bold text-sm tracking-wide text-right" data-menu-price=""><span class="block whitespace-nowrap">Im Laden: € 7,50</span><span class="block whitespace-nowrap text-[11px]">Zum Mitnehmen: € 6,90</span></span>
+<span class="text-[#D8926B] font-bold text-sm tracking-wide text-right" data-menu-price=""><span class="block whitespace-nowrap">Im Laden: € 7,50</span><span class="block whitespace-nowrap text-[0.6875rem]">Zum Mitnehmen: € 6,90</span></span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 540 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 540 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     In Filoteig oder Brot. Feines Rindfleisch, Tomaten, Zwiebeln, gemischter Salat, Salatgewürze und Sumach.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: A (Weizen)</span>
 </span>
@@ -331,15 +336,15 @@
 <div>
 <div class="flex justify-between items-start gap-2">
 <h4 class="font-brand font-bold text-base sm:text-lg text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">ROLLI – HÄHNCHEN</h4>
-<span class="text-[#D8926B] font-bold text-sm tracking-wide text-right" data-menu-price=""><span class="block whitespace-nowrap">Im Laden: € 7,20</span><span class="block whitespace-nowrap text-[11px]">Zum Mitnehmen: € 6,70</span></span>
+<span class="text-[#D8926B] font-bold text-sm tracking-wide text-right" data-menu-price=""><span class="block whitespace-nowrap">Im Laden: € 7,20</span><span class="block whitespace-nowrap text-[0.6875rem]">Zum Mitnehmen: € 6,70</span></span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 480 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 480 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     In Filoteig oder Brot. Zartes Hähnchenfleisch, Tomaten, Zwiebeln, gemischter Salat, Salatgewürze und Sumach.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: A (Weizen)</span>
 </span>
@@ -369,17 +374,17 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">FALAFELTELLER 1 – ROTE BETE &amp; INGWER (WÜRZIG) (6 STÜCK)</h4>
-<span class="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
+<span class="text-[0.625rem] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 7,90</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 850 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 850 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     6 Falafel mit Rote Bete und Ingwer, gemischter Salat, Süßkartoffel-Pommes, gegrillter Halloumi, Mandeln, Sumach und Sauce nach Wahl.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: G, H, K</span>
 </span>
@@ -394,17 +399,17 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">FALAFELTELLER 2 – EDAMAME &amp; ERBSEN (KRÄUTERFRISCH) (6 STÜCK)</h4>
-<span class="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
+<span class="text-[0.625rem] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 7,90</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 850 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 850 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     6 Falafel mit Edamame, Erbsen und frische Kräuter, gemischter Salat, Süßkartoffel-Pommes, gegrillter Halloumi, Mandeln, Sumach und Sauce nach Wahl.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: G, H, K</span>
 </span>
@@ -419,17 +424,17 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">FALAFELTELLER 3 – HARISSA &amp; PAPRIKA (PIKANT) (6 STÜCK)</h4>
-<span class="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
+<span class="text-[0.625rem] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 7,90</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 850 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 850 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     6 Falafel mit gegrillte Paprika und Harissa-Gewürz, gemischter Salat, Süßkartoffel-Pommes, gegrillter Halloumi, Mandeln, Sumach und Sauce nach Wahl.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: G, H, K</span>
 </span>
@@ -444,15 +449,15 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">FALAFEL (DÜRÜM ODER BROT)</h4>
-<span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegan möglich</span>
+<span class="text-[0.625rem] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegan möglich</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 6,00</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 520 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 520 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">Knusprige Falafel mit Sauce nach Wahl: Joghurt, Avocado, Hummus oder Curry.</p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: A, K, G</span>
 </span>
@@ -467,15 +472,15 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">FALAFEL BOX</h4>
-<span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegan möglich</span>
+<span class="text-[0.625rem] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegan möglich</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 5,00</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 380 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 380 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">5 knusprige Falafelbällchen mit Sauce nach Wahl. Nur zum Mitnehmen.</p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: K, G</span>
 </span>
@@ -499,17 +504,17 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">GEMISCHTER SALAT</h4>
-<span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegan</span>
+<span class="text-[0.625rem] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegan</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 6,70</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 180 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 180 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     Tomaten, Zwiebeln, Eisbergsalat, gemischte Blattsalate und aromatischer Sumach.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: Keine</span>
 </span>
@@ -526,17 +531,17 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">FENCHEL &amp; SÜSSKARTOFFEL SALAT</h4>
-<span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegan</span>
+<span class="text-[0.625rem] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegan</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 7,20</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 340 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 340 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     Tomaten, Zwiebeln, gemischte Blattsalate, geraspelter Fenchel und knusprige Süßkartoffel-Pommes.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: Keine</span>
 </span>
@@ -553,17 +558,17 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">MITTELMEER-SALAT</h4>
-<span class="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
+<span class="text-[0.625rem] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 7,20</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 310 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 310 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     Frische gemischte Blattsalate, sonnengereifte Oliven und feiner Hirtenkäse.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: G (Laktose)</span>
 </span>
@@ -580,17 +585,17 @@
 <div class="flex justify-between items-start gap-2">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">HALLOUMI &amp; SÜSSKARTOFFEL SALAT</h4>
-<span class="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
+<span class="text-[0.625rem] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 7,40</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium mt-0.5">ca. 490 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium mt-0.5">ca. 490 kcal</div>
 <p class="text-xs text-neutral-400 mt-2 leading-relaxed" data-menu-description="">
                                     Gemischte Blattsalate mit knusprigen Süßkartoffel-Pommes und goldbraun gegrilltem Halloumi.
                                 </p>
 </div>
 <div class="mt-3 pt-2 border-t border-white/5">
-<span class="inline-flex items-center gap-1.5 text-[10px] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
+<span class="inline-flex items-center gap-1.5 text-[0.625rem] text-neutral-300 bg-neutral-800/80 px-2.5 py-1 rounded border border-white/10 group-hover:border-[#C35A38]/50 transition-colors">
 <svg class="w-3 h-3 text-[#D8926B]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span>Allergene: G (Laktose)</span>
 </span>
@@ -614,13 +619,13 @@
 <div class="flex justify-between items-center">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-sm sm:text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">POMMES FRITES</h4>
-<span class="text-[9px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-semibold uppercase">Vegan</span>
+<span class="text-[0.5625rem] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-semibold uppercase">Vegan</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 3,50</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium">ca. 320 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium">ca. 320 kcal</div>
 <div class="mt-1.5">
-<span class="inline-flex items-center gap-1 text-[9px] text-neutral-300 bg-neutral-800 px-2 py-0.5 rounded border border-white/5">
+<span class="inline-flex items-center gap-1 text-[0.5625rem] text-neutral-300 bg-neutral-800 px-2 py-0.5 rounded border border-white/5">
                                         Allergene: Keine
                                     </span>
 </div>
@@ -633,7 +638,7 @@
                         DIPS &amp; SAUCEN
                     </h3>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-rows-2 gap-3 sm:gap-4 flex-1 lg:h-full">
-<div class="menu-card bg-[#222222] rounded-xl border border-white/5 hover:border-[#C35A38]/60 transition-all cursor-pointer group shadow-md p-4 sm:p-5 flex items-center gap-4 sm:gap-5 min-h-[150px] lg:min-h-0" data-allergens="K (Sesam)" data-calories="ca. 140 kcal" data-desc="Cremiger Kichererbsen-Dip mit Tahini (Sesammus), Knoblauch und Olivenöl." data-img="images/menu_dip_hummus.jpg" data-menu-id="saucen-1" data-options="Hausgemacht" data-price="€ 1,50" data-title="HUMMUS" data-type="vegan">
+<div class="menu-card bg-[#222222] rounded-xl border border-white/5 hover:border-[#C35A38]/60 transition-all cursor-pointer group shadow-md p-4 sm:p-5 flex items-center gap-4 sm:gap-5 min-h-[9.375rem] lg:min-h-0" data-allergens="K (Sesam)" data-calories="ca. 140 kcal" data-desc="Cremiger Kichererbsen-Dip mit Tahini (Sesammus), Knoblauch und Olivenöl." data-img="images/menu_dip_hummus.jpg" data-menu-id="saucen-1" data-options="Hausgemacht" data-price="€ 1,50" data-title="HUMMUS" data-type="vegan">
 <img loading="lazy" decoding="async" alt="Hummus" class="w-20 h-20 sm:w-24 sm:h-24 xl:w-28 xl:h-28 rounded-full object-cover bg-neutral-800 shrink-0 group-hover:scale-105 transition-transform duration-300" data-menu-image="" src="images/menu_dip_hummus.jpg"/>
 <div class="min-w-0 flex-1">
 <h5 class="font-brand font-bold text-lg sm:text-xl text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">Hummus</h5>
@@ -641,7 +646,7 @@
 <span class="text-xs sm:text-sm text-neutral-400 block mt-2">Allergene: K</span>
 </div>
 </div>
-<div class="menu-card bg-[#222222] rounded-xl border border-white/5 hover:border-[#C35A38]/60 transition-all cursor-pointer group shadow-md p-4 sm:p-5 flex items-center gap-4 sm:gap-5 min-h-[150px] lg:min-h-0" data-allergens="G (Milch/Laktose)" data-calories="ca. 95 kcal" data-desc="Erfrischende Kräuter-Joghurtsauce mit feinem Knoblauch und Minze." data-img="images/menu_dip_joghurtsauce.jpg" data-menu-id="saucen-2" data-options="Hausgemacht" data-price="€ 1,50" data-title="JOGHURTSAUCE" data-type="veggie">
+<div class="menu-card bg-[#222222] rounded-xl border border-white/5 hover:border-[#C35A38]/60 transition-all cursor-pointer group shadow-md p-4 sm:p-5 flex items-center gap-4 sm:gap-5 min-h-[9.375rem] lg:min-h-0" data-allergens="G (Milch/Laktose)" data-calories="ca. 95 kcal" data-desc="Erfrischende Kräuter-Joghurtsauce mit feinem Knoblauch und Minze." data-img="images/menu_dip_joghurtsauce.jpg" data-menu-id="saucen-2" data-options="Hausgemacht" data-price="€ 1,50" data-title="JOGHURTSAUCE" data-type="veggie">
 <img loading="lazy" decoding="async" alt="Joghurtsauce" class="w-20 h-20 sm:w-24 sm:h-24 xl:w-28 xl:h-28 rounded-full object-cover bg-neutral-800 shrink-0 group-hover:scale-105 transition-transform duration-300" data-menu-image="" src="images/menu_dip_joghurtsauce.jpg"/>
 <div class="min-w-0 flex-1">
 <h5 class="font-brand font-bold text-lg sm:text-xl text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">Joghurtsauce</h5>
@@ -649,7 +654,7 @@
 <span class="text-xs sm:text-sm text-neutral-400 block mt-2">Allergene: G</span>
 </div>
 </div>
-<div class="menu-card bg-[#222222] rounded-xl border border-white/5 hover:border-[#C35A38]/60 transition-all cursor-pointer group shadow-md p-4 sm:p-5 flex items-center gap-4 sm:gap-5 min-h-[150px] lg:min-h-0" data-allergens="G (Milch/Laktose), J (Senf)" data-calories="ca. 110 kcal" data-desc="Aromatisch-würzige Currysauce mit milder Schärfe." data-img="images/menu_dip_curry_web.jpg" data-menu-id="saucen-3" data-options="Hausgemacht" data-price="€ 1,50" data-title="CURRYSAUCE" data-type="veggie">
+<div class="menu-card bg-[#222222] rounded-xl border border-white/5 hover:border-[#C35A38]/60 transition-all cursor-pointer group shadow-md p-4 sm:p-5 flex items-center gap-4 sm:gap-5 min-h-[9.375rem] lg:min-h-0" data-allergens="G (Milch/Laktose), J (Senf)" data-calories="ca. 110 kcal" data-desc="Aromatisch-würzige Currysauce mit milder Schärfe." data-img="images/menu_dip_curry_web.jpg" data-menu-id="saucen-3" data-options="Hausgemacht" data-price="€ 1,50" data-title="CURRYSAUCE" data-type="veggie">
 <img loading="lazy" decoding="async" alt="Currysauce" class="w-20 h-20 sm:w-24 sm:h-24 xl:w-28 xl:h-28 rounded-full object-cover bg-neutral-800 shrink-0 group-hover:scale-105 transition-transform duration-300" data-menu-image="" src="images/menu_dip_curry_web.jpg"/>
 <div class="min-w-0 flex-1">
 <h5 class="font-brand font-bold text-lg sm:text-xl text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">Currysauce</h5>
@@ -657,7 +662,7 @@
 <span class="text-xs sm:text-sm text-neutral-400 block mt-2">Allergene: G, J</span>
 </div>
 </div>
-<div class="menu-card bg-[#222222] rounded-xl border border-white/5 hover:border-[#C35A38]/60 transition-all cursor-pointer group shadow-md p-4 sm:p-5 flex items-center gap-4 sm:gap-5 min-h-[150px] lg:min-h-0" data-allergens="Keine deklarationspflichtigen Allergene" data-calories="ca. 120 kcal" data-desc="Fein cremige Sauce aus reifen Avocados mit Limettensaft und Kräutern." data-img="images/menu_dip_avocado.jpg" data-menu-id="saucen-4" data-options="Hausgemacht" data-price="€ 1,80" data-title="AVOCADOSAUCE" data-type="vegan">
+<div class="menu-card bg-[#222222] rounded-xl border border-white/5 hover:border-[#C35A38]/60 transition-all cursor-pointer group shadow-md p-4 sm:p-5 flex items-center gap-4 sm:gap-5 min-h-[9.375rem] lg:min-h-0" data-allergens="Keine deklarationspflichtigen Allergene" data-calories="ca. 120 kcal" data-desc="Fein cremige Sauce aus reifen Avocados mit Limettensaft und Kräutern." data-img="images/menu_dip_avocado.jpg" data-menu-id="saucen-4" data-options="Hausgemacht" data-price="€ 1,80" data-title="AVOCADOSAUCE" data-type="vegan">
 <img loading="lazy" decoding="async" alt="Avocadosauce" class="w-20 h-20 sm:w-24 sm:h-24 xl:w-28 xl:h-28 rounded-full object-cover bg-neutral-800 shrink-0 group-hover:scale-105 transition-transform duration-300" data-menu-image="" src="images/menu_dip_avocado.jpg"/>
 <div class="min-w-0 flex-1">
 <h5 class="font-brand font-bold text-lg sm:text-xl text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">Avocadosauce</h5>
@@ -683,13 +688,13 @@
 <div class="flex justify-between items-center">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-sm sm:text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">ERDBEER-MAGNOLIA</h4>
-<span class="text-[9px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
+<span class="text-[0.5625rem] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 5,30</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium">ca. 360 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium">ca. 360 kcal</div>
 <div class="mt-1.5">
-<span class="inline-flex items-center gap-1 text-[9px] text-neutral-300 bg-neutral-800 px-2 py-0.5 rounded border border-white/5">
+<span class="inline-flex items-center gap-1 text-[0.5625rem] text-neutral-300 bg-neutral-800 px-2 py-0.5 rounded border border-white/5">
                                         Allergene: A, G
                                     </span>
 </div>
@@ -703,13 +708,13 @@
 <div class="flex justify-between items-center">
 <div class="flex items-center gap-2">
 <h4 class="font-brand font-bold text-sm sm:text-base text-white uppercase tracking-wide group-hover:text-[#D8926B] transition-colors" data-menu-name="">BANANEN-MAGNOLIA</h4>
-<span class="text-[9px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
+<span class="text-[0.5625rem] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded font-semibold uppercase">Vegetarisch</span>
 </div>
 <span class="text-[#D8926B] font-bold text-sm shrink-0" data-menu-price="">€ 5,30</span>
 </div>
-<div class="text-[11px] text-neutral-400 font-medium">ca. 380 kcal</div>
+<div class="text-[0.6875rem] text-neutral-400 font-medium">ca. 380 kcal</div>
 <div class="mt-1.5">
-<span class="inline-flex items-center gap-1 text-[9px] text-neutral-300 bg-neutral-800 px-2 py-0.5 rounded border border-white/5">
+<span class="inline-flex items-center gap-1 text-[0.5625rem] text-neutral-300 bg-neutral-800 px-2 py-0.5 rounded border border-white/5">
                                         Allergene: A, G
                                     </span>
 </div>
@@ -773,26 +778,26 @@
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-2 pr-6">
 <h3 class="font-brand font-bold text-2xl text-[#F5F2EB] uppercase tracking-wide leading-tight" id="dish-modal-title"></h3>
-<span class="hidden text-[10px] px-2 py-0.5 rounded font-semibold uppercase" id="dish-modal-badge"></span>
+<span class="hidden text-[0.625rem] px-2 py-0.5 rounded font-semibold uppercase" id="dish-modal-badge"></span>
 </div>
 <div class="flex items-baseline justify-between mb-4">
 <span class="text-[#D8926B] font-bold text-xl tracking-wide font-brand" id="dish-modal-price"></span>
 <span class="text-xs text-neutral-400 font-medium" id="dish-modal-calories"></span>
 </div>
 <div class="border-t border-white/10 pt-3 mb-4">
-<span class="text-[10px] uppercase font-bold tracking-wider text-neutral-400 block mb-1">ZUTATEN &amp; DETAILS</span>
+<span class="text-[0.625rem] uppercase font-bold tracking-wider text-neutral-400 block mb-1">ZUTATEN &amp; DETAILS</span>
 <p class="text-xs text-neutral-300 leading-relaxed font-light" id="dish-modal-desc"></p>
 </div>
 <div class="mb-3 bg-neutral-800/60 p-2.5 rounded-lg border border-white/5" id="dish-modal-options-wrapper">
-<span class="text-[10px] uppercase font-semibold text-[#D8926B] block mb-0.5">AUSWAHL</span>
+<span class="text-[0.625rem] uppercase font-semibold text-[#D8926B] block mb-0.5">AUSWAHL</span>
 <p class="text-xs text-neutral-300" id="dish-modal-options"></p>
 </div>
 <div class="pt-2">
-<span class="text-[9px] uppercase font-bold tracking-wider text-neutral-500 block mb-0.5">ALLERGENE &amp; HINWEISE</span>
-<p class="text-[10px] text-neutral-400 italic leading-snug" id="dish-modal-allergens"></p>
+<span class="text-[0.5625rem] uppercase font-bold tracking-wider text-neutral-500 block mb-0.5">ALLERGENE &amp; HINWEISE</span>
+<p class="text-[0.625rem] text-neutral-400 italic leading-snug" id="dish-modal-allergens"></p>
 </div>
 </div>
-<div class="mt-6 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-neutral-400">
+<div class="mt-6 pt-3 border-t border-white/10 flex items-center justify-between text-[0.6875rem] text-neutral-400">
 <span class="flex items-center gap-1 text-[#E5A682]">
 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                         Nur Abholung im Laden
@@ -853,12 +858,12 @@
                 FRAGEN, WÜNSCHE ODER FEEDBACK? SCHREIB UNS!
             </p>
 <div class="flex flex-wrap justify-center lg:justify-start items-center gap-3 sm:gap-4 mb-8 sm:mb-10 w-full">
-<a class="flex items-center justify-center gap-2 bg-[#161616] hover:bg-[#C35A38] border border-white/10 hover:border-[#C35A38] text-white px-5 py-3 rounded-lg text-xs font-semibold tracking-wider uppercase transition-all shadow-md flex-1 sm:flex-initial min-w-[150px]" href="https://www.instagram.com/rollwerkweimar/" rel="noopener noreferrer" target="_blank">
+<a class="flex items-center justify-center gap-2 bg-[#161616] hover:bg-[#C35A38] border border-white/10 hover:border-[#C35A38] text-white px-5 py-3 rounded-lg text-xs font-semibold tracking-wider uppercase transition-all shadow-md flex-1 sm:flex-initial min-w-[9.375rem]" href="https://www.instagram.com/rollwerkweimar/" rel="noopener noreferrer" target="_blank">
 <svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
 </svg>
 </a>
-<a class="flex items-center justify-center gap-2 bg-[#161616] hover:bg-[#C35A38] border border-white/10 hover:border-[#C35A38] text-white px-5 py-3 rounded-lg text-xs font-semibold tracking-wider uppercase transition-all shadow-md flex-1 sm:flex-initial min-w-[150px]" href="mailto:info@rollwerk-weimar.de">
+<a class="flex items-center justify-center gap-2 bg-[#161616] hover:bg-[#C35A38] border border-white/10 hover:border-[#C35A38] text-white px-5 py-3 rounded-lg text-xs font-semibold tracking-wider uppercase transition-all shadow-md flex-1 sm:flex-initial min-w-[9.375rem]" href="mailto:info@rollwerk-weimar.de">
 <svg class="w-4 h-4 fill-none stroke-current" viewbox="0 0 24 24">
 <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
@@ -869,26 +874,26 @@
 <input class="hidden" name="botcheck" style="display:none" tabindex="-1" type="checkbox" autocomplete="off"/>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
-<label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Vorname *</label>
+<label class="block text-[0.6875rem] uppercase tracking-wider text-neutral-400 mb-1">Vorname *</label>
 <input class="w-full bg-[#181818] border border-[#C35A38]/40 focus:border-[#C35A38] text-white px-3 py-2 text-sm outline-none transition-colors" name="vorname" required="" type="text"/>
 </div>
 <div>
-<label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Nachname *</label>
+<label class="block text-[0.6875rem] uppercase tracking-wider text-neutral-400 mb-1">Nachname *</label>
 <input class="w-full bg-[#181818] border border-[#C35A38]/40 focus:border-[#C35A38] text-white px-3 py-2 text-sm outline-none transition-colors" name="nachname" required="" type="text"/>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
-<label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">E-Mail *</label>
+<label class="block text-[0.6875rem] uppercase tracking-wider text-neutral-400 mb-1">E-Mail *</label>
 <input class="w-full bg-[#181818] border border-[#C35A38]/40 focus:border-[#C35A38] text-white px-3 py-2 text-sm outline-none transition-colors" name="email" required="" type="email"/>
 </div>
 <div>
-<label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Telefon</label>
+<label class="block text-[0.6875rem] uppercase tracking-wider text-neutral-400 mb-1">Telefon</label>
 <input class="w-full bg-[#181818] border border-[#C35A38]/40 focus:border-[#C35A38] text-white px-3 py-2 text-sm outline-none transition-colors" name="telefon" type="tel"/>
 </div>
 </div>
 <div>
-<label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Deine Nachricht...</label>
+<label class="block text-[0.6875rem] uppercase tracking-wider text-neutral-400 mb-1">Deine Nachricht...</label>
 <textarea class="w-full bg-[#181818] border border-[#C35A38]/40 focus:border-[#C35A38] text-white px-3 py-2 text-sm outline-none transition-colors resize-none" name="message" required="" rows="4"></textarea>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-3 mt-2">
@@ -902,7 +907,7 @@
 <!-- Sağ: Harita, altında adres ve telefon -->
 <div class="flex flex-col w-full">
 <!-- Koyu Temaya Dönüştürülmüş Harita Kutusu -->
-<div class="w-full h-72 sm:h-96 lg:h-auto lg:flex-1 lg:min-h-[420px] rounded-xl overflow-hidden border border-[#C35A38]/30 shadow-2xl bg-[#181818]">
+<div class="w-full h-72 sm:h-96 lg:h-auto lg:flex-1 lg:min-h-[26.25rem] rounded-xl overflow-hidden border border-[#C35A38]/30 shadow-2xl bg-[#181818]">
 <iframe allowfullscreen="" class="dark-map-iframe w-full h-full" height="100%" loading="lazy" src="https://www.google.com/maps?q=Frauenplan+9,+99423+Weimar&amp;output=embed" style="border:0;" title="Rollwerk Weimar Standort" width="100%">
 </iframe>
 </div>
@@ -933,7 +938,7 @@
 </div>
 </section>
 <!-- 8. Footer -->
-<footer class="w-full py-8 bg-[#121212] border-t border-white/5 text-center text-[11px] text-neutral-500 tracking-wider">
+<footer class="w-full py-8 bg-[#121212] border-t border-white/5 text-center text-[0.6875rem] text-neutral-500 tracking-wider">
 <div class="flex justify-center items-center gap-6 mb-3 uppercase font-medium">
 <button class="hover:text-neutral-300 transition-colors" onclick="openModalWithHash('impressum-modal')">Impressum</button>
 <span>·</span>
@@ -1023,7 +1028,7 @@
         p.replaceChildren();
         item.price.split(' · ').forEach((part, i) => {
           const line = document.createElement('span');
-          line.className = 'block whitespace-nowrap' + (i ? ' text-[11px]' : '');
+          line.className = 'block whitespace-nowrap' + (i ? ' text-[0.6875rem]' : '');
           line.textContent = part;
           p.appendChild(line);
         });
@@ -1358,7 +1363,7 @@
                 element.replaceChildren();
                 price.split(' · ').forEach((part, i) => {
                     const line = document.createElement('span');
-                    line.className = 'block whitespace-nowrap' + (i ? ' text-[11px]' : '');
+                    line.className = 'block whitespace-nowrap' + (i ? ' text-[0.6875rem]' : '');
                     line.textContent = part;
                     element.appendChild(line);
                 });
@@ -1683,15 +1688,15 @@
             const type = cardEl.dataset.type;
             if (type === 'vegan') {
                 dishModalBadge.textContent = getTypeLabel('vegan', currentLanguage);
-                dishModalBadge.className = 'text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase';
+                dishModalBadge.className = 'text-[0.625rem] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase';
                 dishModalBadge.classList.remove('hidden');
             } else if (type === 'vegan-option') {
                 dishModalBadge.textContent = getTypeLabel('vegan-option', currentLanguage);
-                dishModalBadge.className = 'text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase';
+                dishModalBadge.className = 'text-[0.625rem] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold uppercase';
                 dishModalBadge.classList.remove('hidden');
             } else if (type === 'veggie') {
                 dishModalBadge.textContent = getTypeLabel('veggie', currentLanguage);
-                dishModalBadge.className = 'text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase';
+                dishModalBadge.className = 'text-[0.625rem] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-semibold uppercase';
                 dishModalBadge.classList.remove('hidden');
             } else {
                 dishModalBadge.classList.add('hidden');
